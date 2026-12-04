@@ -179,7 +179,9 @@ lab10_php_oop/
 │   ├── 11.png
 │   ├── 12.png
 │   ├── 13.png
-│   └── 14.png
+│   ├── 14.png
+│   ├── 15.png
+│   └── 16.png
 │
 ├── .htaccess
 ├── config.php
