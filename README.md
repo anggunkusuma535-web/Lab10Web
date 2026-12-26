@@ -1,165 +1,53 @@
-# PRAKTIKUM 10 – PHP OOP DAN FRAMEWORK MODULAR
+**LAPORAN PRAKTIKUM 11**
 
-### Object Oriented Programming, Form Dinamis, Database, CRUD, dan Routing
+***AUTENTIKASI DAN MANAJEMEN SESI PHP**
 
----
+Identitas Mahasiswa
+- Nama: Anggun Kusuma Wardani
+- Kelas: I253A
+- Mata Kuliah: Pemrograman Web
+- Program Studi: S1 Teknik Informatika
+- Praktikum: 11
+- Dosen Pengampu: Agung Nugroho, S.Kom., M.Kom., S.Kom., M. Kom
 
-## A. IDENTITAS MAHASISWA
+A. PENDAHULUAN
+1. Identitas dan Capaian Praktikum
+Praktikum 11 membahas penerapan autentikasi dan manajemen sesi menggunakan PHP OOP. Praktikum ini merupakan pengembangan dari Praktikum 10 yang sebelumnya telah menerapkan konsep OOP, database, routing, dan framework modular.
 
-- **Nama:** Anggun Kusuma Wardani
-- **NIM:** 312510045
-- **Kelas:** I253A
-- **Mata Kuliah:** Pemrograman Web
-- **Dosen Pengampu:** Agung Nugroho, S.Kom., M.Kom.
-- **Praktikum:** 10 – PHP OOP dan Framework Modular
+Pada praktikum ini, aplikasi dikembangkan dengan menambahkan fitur registrasi, login, logout, dashboard, session, serta pembatasan hak akses berdasarkan role pengguna.
+Tujuan Praktikum
+1. Memahami konsep autentikasi, otorisasi, session, dan cookie.
+2. Membuat fitur registrasi pengguna dengan password hash.
+3. Mengimplementasikan login dan logout.
+4. Mengelola session menggunakan PHP.
+5. Membatasi akses halaman berdasarkan status login dan role pengguna.
+6. Mengintegrasikan autentikasi dengan database dan routing.
+2. Base Project dan Struktur Direktori
+Praktikum 11 menggunakan project Praktikum 10 sebagai dasar pengembangan. Struktur folder sebelumnya tetap dipertahankan dengan menambahkan class Auth dan beberapa modul autentikasi.
 
----
-
-## B. TUJUAN PRAKTIKUM
-
-Tujuan dari pelaksanaan Praktikum 10 adalah:
-
-1. Memahami konsep Object Oriented Programming (OOP) dalam PHP.
-2. Memahami pengertian class, object, property, dan method.
-3. Membuat class menggunakan constructor dan method.
-4. Memahami penggunaan enkapsulasi pada PHP.
-5. Membuat form dinamis menggunakan class PHP.
-6. Memahami penggunaan berbagai jenis input pada form.
-7. Membuat class Database untuk mengelola koneksi dan operasi database.
-8. Memahami penggunaan prepared statement untuk menjalankan query database.
-9. Mengintegrasikan class Form dan Database dalam aplikasi.
-10. Membuat aplikasi CRUD dengan struktur program modular.
-11. Menerapkan routing menggunakan file `index.php`.
-12. Memisahkan tampilan aplikasi menggunakan template header, sidebar, dan footer.
-13. Mengembangkan aplikasi dengan fitur pengelolaan data User dan Kategori.
-
----
-
-## C. DASAR TEORI
-
-### 1. Object Oriented Programming (OOP)
-
-Object Oriented Programming atau pemrograman berorientasi objek merupakan pendekatan pemrograman yang menggunakan objek sebagai dasar penyusunan program. OOP memungkinkan program dibuat dengan mengelompokkan data dan fungsi ke dalam satu kesatuan.
-
-Dengan OOP, kode program menjadi lebih terstruktur, dapat digunakan kembali, dan lebih mudah dikembangkan.
-
-### 2. Class
-
-Class merupakan cetak biru atau rancangan untuk membuat objek. Di dalam class terdapat property dan method yang menentukan data serta perilaku objek.
-
-Contohnya, class `Mahasiswa` dapat memiliki property berupa NIM, nama, dan program studi, serta method untuk menampilkan dan mengubah data mahasiswa.
-
-### 3. Object
-
-Object merupakan hasil atau instance dari sebuah class. Setiap objek memiliki data masing-masing meskipun dibuat dari class yang sama.
-
-Sebagai contoh, beberapa objek mahasiswa dapat dibuat menggunakan class `Mahasiswa`, tetapi setiap objek memiliki NIM, nama, dan program studi yang berbeda.
-
-### 4. Property dan Method
-
-Property merupakan variabel yang berada di dalam class dan digunakan untuk menyimpan data objek.
-
-Method merupakan function yang berada di dalam class dan digunakan untuk menjalankan suatu proses atau perilaku objek.
-
-### 5. Constructor
-
-Constructor merupakan method khusus yang dijalankan secara otomatis ketika sebuah objek dibuat. Dalam PHP, constructor ditulis menggunakan `__construct()`.
-
-Constructor biasanya digunakan untuk memberikan nilai awal pada property objek.
-
-### 6. Enkapsulasi
-
-Enkapsulasi merupakan konsep OOP yang digunakan untuk mengatur akses terhadap property dan method dalam sebuah class.
-
-PHP menyediakan beberapa access modifier, yaitu:
-
-- `public`: dapat diakses dari luar class.
-- `private`: hanya dapat diakses dari dalam class.
-- `protected`: dapat diakses dari class itu sendiri dan class turunannya.
-
-### 7. Form Dinamis
-
-Form dinamis merupakan formulir yang elemen input-nya dibuat melalui program sehingga jenis dan jumlah input dapat disesuaikan dengan kebutuhan.
-
-Dalam PHP, form dapat dibuat menggunakan class dan method untuk menghasilkan berbagai jenis input, seperti text, textarea, select, radio, checkbox, password, dan date.
-
-### 8. Database
-
-Database merupakan tempat penyimpanan data yang disusun secara terstruktur sehingga dapat dikelola dan diakses melalui aplikasi.
-
-Pada praktikum ini, database MySQL digunakan untuk menyimpan data pengguna yang dikelola melalui aplikasi PHP.
-
-### 9. Class Database
-
-Class Database merupakan class yang dibuat untuk mengelola hubungan antara aplikasi dengan database.
-
-Class ini dapat memiliki method untuk melakukan koneksi, mengambil data, menambahkan data, mengubah data, dan menghapus data.
-
-### 10. Prepared Statement
-
-Prepared statement merupakan teknik menjalankan query SQL dengan memisahkan perintah SQL dari nilai data yang dimasukkan.
-
-Penggunaan prepared statement membantu mencegah SQL Injection karena nilai masukan diproses sebagai parameter, bukan langsung digabungkan ke dalam perintah SQL.
-
-### 11. CRUD
-
-CRUD merupakan empat operasi utama dalam pengelolaan data, yaitu:
-
-- **Create:** Menambahkan data baru.
-- **Read:** Menampilkan data yang tersimpan.
-- **Update:** Mengubah data yang sudah tersimpan.
-- **Delete:** Menghapus data dari database.
-
-### 12. Routing
-
-Routing merupakan mekanisme untuk menentukan halaman yang akan ditampilkan berdasarkan alamat URL yang diakses pengguna.
-
-Pada praktikum ini, routing dilakukan melalui file `index.php` menggunakan daftar rute yang telah ditentukan. Dengan demikian, halaman User dan Kategori dapat diakses melalui satu file utama.
-
-### 13. Template
-
-Template merupakan bagian tampilan yang digunakan bersama oleh beberapa halaman aplikasi.
-
-Pada praktikum ini, template dipisahkan menjadi header, sidebar, dan footer agar tampilan aplikasi lebih konsisten serta mengurangi pengulangan kode.
-
----
-
-## D. PERANGKAT YANG DIGUNAKAN
-
-1. Laptop atau komputer.
-2. Visual Studio Code sebagai text editor.
-3. XAMPP sebagai web server dan database server.
-4. PHP sebagai bahasa pemrograman server-side.
-5. MySQL sebagai sistem pengelola database.
-6. phpMyAdmin untuk mengelola database.
-7. Browser untuk menjalankan dan menguji aplikasi.
-
----
-
-## E. STRUKTUR FOLDER PROJECT
-
-Project Praktikum 10 dibuat dengan nama `lab10_php_oop` dan disimpan di dalam direktori `htdocs` XAMPP.
-
-Berikut struktur folder utama berdasarkan pengerjaan project:
-
-```text
+Struktur direktori project:
+```
 lab10_php_oop/
 │
 ├── class/
 │   ├── Database.php
-│   └── Form.php
+│   └── Auth.php
 │
 ├── module/
-│   ├── kategori/
-│   │   ├── index.php
-│   │   ├── tambah.php
-│   │   └── ubah.php
+│   ├── admin/
+│   │   └── kelola.php
 │   │
-│   └── user/
-│       ├── index.php
-│       ├── tambah.php
-│       ├── ubah.php
-│       └── hapus.php
+│   ├── auth/
+│   │   ├── register.php
+│   │   ├── login.php
+│   │   └── logout.php
+│   │
+│   ├── dashboard/
+│   │   └── index.php
+│   │
+│   ├── user/
+│   │
+│   └── kategori/
 │
 ├── template/
 │   ├── header.php
@@ -167,869 +55,687 @@ lab10_php_oop/
 │   └── footer.php
 │
 ├── screenshot/
-│   ├── 01.png
-│   ├── 02.png
-│   ├── 03.png
-│   ├── 04.png
-│   ├── 05.png
-│   ├── 06.png
-│   ├── 07.png
-│   ├── 08.png
-│   ├── 09.png
-│   ├── 10.png
-│   ├── 11.png
-│   ├── 12.png
-│   ├── 13.png
-│   ├── 14.png
-│   ├── 15.png
-│   └── 16.png
+│   ├── 17.png
+│   ├── 18.png
+│   ├── 19.png
+│   ├── 20.png
+│   ├── 21.png
+│   ├── 22.png
+│   ├── 23.png
+│   ├── 24.png
+│   ├── 25.png
+│   ├── 26.png
+│   ├── 27.png
+│   ├── 28.png
+│   ├── 29.png
+│   ├── 30.png
+│   ├── 31.png
+│   ├── 32.png
+│   ├── 33.png
+│   ├── 34.png
+│   ├── 35.png
+│   ├── 36.png
+│   ├── 37.png
+│   ├── 38.png
+│   ├── 39.png
+│   ├── 40.png
+│   ├── 41.png
+│   ├── 42.png
+│   ├── 43.png
+│   ├── 44.png
+│   ├── 45.png
+│   └── 46.png
 │
-├── .htaccess
 ├── config.php
 ├── index.php
-├── form_input.php
-├── mobil.php
-├── proses_form.php
-├── test_database.php
-├── produk.php
-├── proses_artikel.php
-├── proses_form.php
-├── test_artikel.php
-└── artikel_form.php
+├── .htaccess
+├── buat_hash.php
+├── cek_koneksi.php
+├── test_auth_database.php
+└── README.md
 ```
-
-### Keterangan Struktur Folder
-
-- **class/** digunakan untuk menyimpan class PHP, seperti `Database.php` dan `Form.php`.
-- **module/** digunakan untuk mengelompokkan halaman aplikasi berdasarkan fitur.
-- **module/user/** berisi halaman pengelolaan data User, seperti menampilkan, menambahkan, mengubah, dan menghapus data.
-- **module/kategori/** berisi halaman pengelolaan data Kategori.
-- **template/** digunakan untuk menyimpan bagian tampilan yang digunakan bersama, yaitu header, sidebar, dan footer.
-- **screenshot/** digunakan untuk menyimpan bukti hasil pengerjaan praktikum.
-- **config.php** digunakan untuk menyimpan konfigurasi koneksi database.
-- **index.php** merupakan file utama yang mengatur routing aplikasi.
-- **form_input.php** digunakan untuk menguji pembuatan form dinamis.
-- **proses_form.php** digunakan untuk memproses data yang dikirim melalui form.
-- **mobil.php** digunakan untuk contoh penerapan class dan object.
-- **test_database.php** digunakan untuk menguji koneksi dan fungsi database.
-- **produk.php** digunakan untuk latihan pengembangan class Produk.
-- **artikel_form.php** digunakan untuk latihan form artikel.
-- **.htaccess** digunakan untuk mengatur URL Rewrite.
-
----
-
-## F. LANGKAH KERJA PRAKTIKUM
-
-### 1. Persiapan XAMPP
-
-Menjalankan aplikasi XAMPP, kemudian mengaktifkan Apache dan MySQL agar web server dan database server dapat digunakan.
-
-### 2. Membuat Folder Project
-
-Membuat folder `lab10_php_oop` di dalam direktori `htdocs` XAMPP.
-
-Lokasi folder:
-
-```text
-C:\xampp\htdocs\lab10_php_oop
-```
-
-Project dapat diakses melalui browser menggunakan alamat:
-
-```text
-http://localhost/lab10_php_oop/
-```
-
-### 3. Membuat Class dan Object
-
-Membuat class PHP dengan nama `Mahasiswa` yang memiliki property NIM, nama, dan program studi.
-
-Selanjutnya membuat constructor untuk memberikan nilai awal pada setiap property serta method untuk menampilkan dan mengubah program studi mahasiswa.
-
-### 4. Membuat Form Dinamis
-
-Membuat class `Form` yang digunakan untuk menghasilkan elemen formulir secara dinamis.
-
-Class tersebut dikembangkan agar dapat membuat berbagai jenis input, seperti text, textarea, select, radio, checkbox, password, dan date.
-
-### 5. Membuat Proses Form
-
-Membuat file `form_input.php` untuk menampilkan formulir dan `proses_form.php` untuk menerima serta memproses data yang dikirim menggunakan metode POST.
-
-Pengujian dilakukan dengan mengisi berbagai jenis input untuk memastikan data dapat diterima dan ditampilkan dengan benar.
-
-### 6. Membuat Database
-
-Membuat database MySQL melalui phpMyAdmin dan menyiapkan tabel `users` untuk menyimpan data pengguna.
-
-Database yang digunakan pada latihan Database adalah `latihan_oop`, dengan tabel `users` yang memiliki kolom ID, nama, dan email.
-
-### 7. Membuat Class Database
-
-Membuat file `Database.php` untuk mengatur koneksi aplikasi PHP dengan database.
-
-Class Database dikembangkan untuk menjalankan operasi pengambilan, penambahan, pengubahan, dan penghapusan data.
-
-### 8. Menguji Koneksi Database
-
-Membuat file `test_database.php` untuk menguji apakah aplikasi PHP berhasil terhubung dengan database.
-
-Pengujian juga dilakukan dengan menjalankan operasi pengambilan dan penambahan data.
-
-### 9. Membuat Struktur Aplikasi Modular
-
-Membuat folder `class`, `module`, dan `template` untuk memisahkan kode program berdasarkan fungsi masing-masing.
-
-Class diletakkan pada folder `class`, halaman aplikasi dikelompokkan ke dalam folder `module`, sedangkan tampilan umum disimpan di folder `template`.
-
-### 10. Membuat Template Aplikasi
-
-Membuat file `header.php`, `sidebar.php`, dan `footer.php`.
-
-Ketiga file tersebut digunakan bersama oleh halaman aplikasi agar struktur tampilan lebih konsisten dan tidak perlu ditulis ulang pada setiap halaman.
-
-### 11. Membuat Routing
-
-Membuat file `index.php` sebagai router utama aplikasi.
-
-Routing menggunakan array `$routes` untuk mendaftarkan halaman yang dapat diakses. Setiap alamat URL diperiksa terlebih dahulu sebelum file halaman dipanggil.
-
-Rute yang diterapkan meliputi halaman User dan Kategori. Jika halaman tidak terdaftar, aplikasi menampilkan pesan 404.
-
-### 12. Mengintegrasikan CRUD User
-
-Mengintegrasikan class Database dengan halaman User.
-
-Fitur yang dibuat meliputi:
-
-- Menampilkan seluruh data User.
-- Menambahkan data User.
-- Mengubah data User.
-- Menghapus data User.
-
-### 13. Mengembangkan Modul Kategori
-
-Membuat modul Kategori yang terdiri dari halaman index, tambah, dan ubah.
-
-Modul ini didaftarkan ke dalam array routing pada file `index.php` agar dapat diakses melalui alamat URL yang telah ditentukan.
-
-### 14. Menguji Aplikasi
-
-Menjalankan aplikasi melalui browser menggunakan localhost.
-
-Pengujian dilakukan untuk memastikan halaman utama dapat dibuka, navigasi dapat digunakan, routing berjalan, dan fitur pengelolaan data dapat dijalankan sesuai fungsinya.
-
----
-
-## G. LATIHAN, TUGAS PRAKTIKUM DAN DOKUMENTASI
-
-### 1. Latihan 1 – Membuat Class Mahasiswa
-
-Pada latihan pertama dibuat class `Mahasiswa` yang digunakan untuk menyimpan dan mengelola informasi mahasiswa.
-
-Class ini memiliki tiga property, yaitu NIM, nama, dan program studi. Selain itu, dibuat constructor untuk mengisi nilai awal serta method untuk menampilkan data dan mengubah program studi.
-
-**Pengerjaan:**
-
-Membuat file `mahasiswa.php`, kemudian mendefinisikan class `Mahasiswa` beserta property dan method-nya.
-
-**Kode Program:**
-
-```php
-<?php
-
-class Mahasiswa {
-    private $nim;
-    private $nama;
-    private $programStudi;
-
-    public function __construct($nim, $nama, $programStudi) {
-        $this->nim = $nim;
-        $this->nama = $nama;
-        $this->programStudi = $programStudi;
-    }
-
-    public function tampilkanData() {
-        echo "NIM: " . $this->nim . "<br>";
-        echo "Nama: " . $this->nama . "<br>";
-        echo "Program Studi: " . $this->programStudi . "<br>";
-    }
-
-    public function ubahProgramStudi($programStudiBaru) {
-        $this->programStudi = $programStudiBaru;
-    }
-}
-
-// Membuat objek mahasiswa
-$mahasiswa1 = new Mahasiswa("312510045", "Anggun", "Informatika");
-$mahasiswa2 = new Mahasiswa("312510046", "Marisa", "Sistem Informasi");
-$mahasiswa3 = new Mahasiswa("312510047", "Kensha", "Teknik Komputer");
-
-// Menampilkan data
-$mahasiswa1->tampilkanData();
-
-echo "<hr>";
-
-$mahasiswa2->tampilkanData();
-
-echo "<hr>";
-
-$mahasiswa3->tampilkanData();
-
-?>
-```
+Struktur tersebut digunakan untuk memisahkan class, modul, template, dan konfigurasi agar aplikasi lebih terorganisasi.
+3. Konsep Autentikasi dan Session
+Autentikasi merupakan proses untuk memastikan identitas pengguna yang ingin masuk ke dalam aplikasi. Sementara itu, otorisasi merupakan proses menentukan hak akses yang dimiliki pengguna.
+
+Beberapa konsep yang dipelajari:
+- Autentikasi: Memeriksa identitas pengguna melalui email dan password.
+- Otorisasi: Mengatur hak akses pengguna berdasarkan role.
+- Session: Menyimpan data sementara pengguna di server selama sesi berlangsung.
+- Cookie: Menyimpan informasi kecil pada browser, termasuk identitas session.
+- Password Hash: Bentuk penyimpanan password yang telah diproses menggunakan algoritma hashing.
+Alur autentikasi dimulai ketika pengguna memasukkan email dan password. Sistem kemudian memeriksa data pengguna pada database dan memverifikasi password. Jika benar, sistem membuat session sehingga pengguna dapat mengakses halaman yang dilindungi.
+4. Persiapan Database
+Pada tahap ini, tabel users dikembangkan dengan menambahkan kolom password_hash dan role.
+
+Contoh perintah SQL:
+ALTER TABLE users
+ADD COLUMN password_hash VARCHAR(255) NOT NULL,
+ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user';
+Struktur tabel users terdiri dari:
+Kolom	Keterangan
+id	Identitas pengguna
+nama	Nama pengguna
+email	Email pengguna
+password_hash	Password yang telah di-hash
+role	Hak akses penggunaKolom email digunakan sebagai identitas login dan sebaiknya memiliki indeks UNIQUE agar tidak ada email yang terdaftar lebih dari satu kali.
+5. Memperluas Class Database
+Class Database dari Praktikum 10 dikembangkan dengan menambahkan dua method untuk kebutuhan autentikasi.
+
+Method yang ditambahkan:
+- findUserByEmail($email) digunakan untuk mencari data pengguna berdasarkan email.
+- registerUser($nama, $email, $passwordHash) digunakan untuk menyimpan data pengguna baru ke database.
+Pada proses penyimpanan, password tidak disimpan dalam bentuk teks biasa, melainkan menggunakan hasil dari password_hash().
+
+Penggunaan prepared statement juga diterapkan untuk membantu mengamankan query database dari SQL injection.
+6. Membuat Class Auth
+Class Auth dibuat pada file class/Auth.php.
+
+Class ini berfungsi untuk mengelola pemeriksaan status login dan hak akses pengguna.
+
+Method yang digunakan:
+- check() untuk memeriksa apakah pengguna sudah login.
+- user() untuk mengambil informasi pengguna dari session.
+- requireLogin() untuk mengarahkan pengguna yang belum login ke halaman login.
+- requireRole($role) untuk membatasi akses berdasarkan role tertentu.
+Dengan adanya class Auth, pemeriksaan autentikasi dapat dilakukan secara terpusat dan digunakan kembali pada berbagai halaman aplikasi.
+7. Memperbarui Front Controller dan Routing
+File index.php berfungsi sebagai front controller yang mengatur permintaan halaman berdasarkan route yang diakses pengguna.
+
+Pada tahap ini, routing dikembangkan dengan menambahkan route autentikasi dan dashboard ke dalam daftar whitelist.
+''''
+Daftar route yang digunakan dalam project:
+No.	Halaman	Route
+1	Data User	/user/index
+2	Tambah User	/user/tambah
+3	Ubah User	/user/ubah
+4	Hapus User	/user/hapus
+5	Data Kategori	/kategori/index
+6	Tambah Kategori	/kategori/tambah
+7	Ubah Kategori	/kategori/ubah
+8	Registrasi	/auth/register
+9	Login	/auth/login
+10	Logout	/auth/logout
+11	Dashboard	/dashboard/index
+12	Halaman Admin	/admin/kelolaRoute yang membutuhkan autentikasi harus diperiksa terlebih dahulu sebelum halaman ditampilkan. Router juga menggunakan whitelist agar pengguna tidak dapat mengakses file sembarangan melalui URL.
+8. Membuat Modul Registrasi
+Modul registrasi dibuat pada file module/auth/register.php.
+''''
+
+Halaman registrasi digunakan untuk menambahkan pengguna baru dengan mengisi beberapa data, yaitu:
+- Nama.
+- Email.
+- Password.
+- Konfirmasi password.
+Sistem melakukan validasi terhadap data yang dimasukkan pengguna. Email harus memiliki format yang valid, password minimal 8 karakter, dan konfirmasi password harus sesuai.
+
+Password kemudian diproses menggunakan fungsi password_hash() sebelum disimpan ke database.
+
+Role pengguna baru secara otomatis diatur menjadi user, sehingga pengguna tidak dapat memilih role admin melalui formulir registrasi publik.
+9. Membuat Modul Login
+Modul login dibuat pada file module/auth/login.php.
+
+Halaman login digunakan untuk memeriksa identitas pengguna berdasarkan email dan password yang dimasukkan.
+
+Sistem mencari data pengguna menggunakan method findUserByEmail(), kemudian memeriksa password menggunakan fungsi password_verify().
+
+Jika email dan password sesuai, sistem akan membuat session pengguna dan mengarahkan pengguna menuju halaman dashboard.
+
+Jika data tidak sesuai, sistem menampilkan pesan bahwa email atau password tidak sesuai.
+10. Dashboard dan Logout
+10.1 Dashboard
+Dashboard dibuat pada file module/dashboard/index.php.
+
+Halaman dashboard hanya dapat diakses oleh pengguna yang sudah berhasil login.
+
+Informasi yang ditampilkan meliputi:
+- Nama pengguna.
+- Email pengguna.
+- Role pengguna.
+Informasi tersebut diambil dari session menggunakan class Auth.
+10.2 Logout
+Logout dibuat pada file module/auth/logout.php.
+
+Fitur logout digunakan untuk mengakhiri sesi pengguna dengan cara:
+1. Mengosongkan data session.
+2. Menghapus cookie session jika digunakan.
+3. Menghentikan session menggunakan session_destroy().
+4. Mengarahkan pengguna kembali ke halaman login.
+Setelah logout, pengguna tidak dapat lagi mengakses halaman yang membutuhkan autentikasi tanpa melakukan login kembali.
+11. Menyesuaikan Navigasi Template
+File template/sidebar.php dikembangkan agar menu navigasi dapat menyesuaikan status login pengguna.
+
+Ketika pengguna belum login, menu yang ditampilkan adalah:
+- Login.
+- Registrasi.
+Ketika pengguna sudah login, menu yang ditampilkan adalah:
+- Dashboard.
+- Data User.
+- Tambah User.
+- Data Kategori.
+- Tambah Kategori.
+- Logout.
+Selain itu, akses halaman Admin juga dibatasi berdasarkan role pengguna.
+
+Penyembunyian menu hanya berfungsi untuk mengatur tampilan navigasi. Pembatasan akses yang sebenarnya tetap harus dilakukan melalui pemeriksaan di sisi server.
+12. Pengujian dan Skenario Praktikum
+Pengujian dilakukan untuk memastikan seluruh fitur autentikasi berjalan sesuai dengan tujuan praktikum.
+No.	Skenario Pengujian	Hasil yang Diharapkan
+1	Mengakses halaman registrasi	Form registrasi tampil.
+2	Mengisi data kosong atau email tidak valid	Sistem menolak data.
+3	Memasukkan password kurang dari 8 karakter	Registrasi ditolak.
+4	Menggunakan email yang sudah terdaftar	Sistem menampilkan pesan email sudah terdaftar.
+5	Melakukan registrasi valid	Data tersimpan dan password berbentuk hash.
+6	Login menggunakan password salah	Login ditolak.
+7	Login menggunakan data benar	Session dibuat dan dashboard terbuka.
+8	Membuka dashboard tanpa login	Pengguna diarahkan ke halaman login.
+9	Melakukan refresh dashboard	Status login tetap aktif.
+10	Logout lalu membuka dashboard	Akses ditolak karena session berakhir.
+11	Mengakses route yang tidak terdaftar	Router menampilkan halaman 404.
+12	Role user membuka route admin	Server menolak akses dengan status 403.12.1 Pengujian Hash Password
+Pengujian hash password dilakukan melalui phpMyAdmin dengan memeriksa isi kolom password_hash pada tabel users.
+
+Password yang tersimpan harus berupa hasil hashing, bukan password asli yang dimasukkan pengguna.
+12.2 Pengujian Role
+Pengujian role dilakukan untuk memastikan sistem dapat membedakan pengguna dengan role admin dan user.
+
+Role akun pengujian dapat diatur melalui phpMyAdmin menggunakan perintah:
+UPDATE users
+SET role = 'admin'
+WHERE email = 'email_admin@example.com';
+Pengguna dengan role admin dapat mengakses halaman khusus admin, sedangkan pengguna dengan role user akan mendapatkan penolakan akses apabila mencoba membuka halaman tersebut.
+
+# B. HASIL PRAKTIKUM DAN DOKUMENTASI
+
+Pada Praktikum 11 dilakukan pengembangan aplikasi berbasis PHP OOP dengan menerapkan autentikasi dan manajemen sesi. Praktikum ini merupakan kelanjutan dari Praktikum 10, sehingga project yang telah dibuat sebelumnya tetap digunakan dan dikembangkan dengan menambahkan fitur registrasi, login, logout, session, serta pembatasan hak akses pengguna.
+
+
+## 1. Persiapan Database
 
 **Penjelasan:**
 
-Class `Mahasiswa` digunakan sebagai rancangan untuk membuat objek mahasiswa. Property dibuat menggunakan access modifier `private` agar tidak dapat diakses secara langsung dari luar class.
+Pada tahap ini dilakukan penyesuaian struktur database agar dapat digunakan untuk menyimpan informasi autentikasi pengguna.
 
-Constructor digunakan untuk memberikan nilai awal pada setiap objek. Method `tampilkanData()` digunakan untuk menampilkan informasi mahasiswa, sedangkan `ubahProgramStudi()` digunakan untuk mengubah program studi.
+Tabel `users` yang sebelumnya digunakan pada Praktikum 10 dikembangkan dengan menambahkan dua kolom, yaitu `password_hash` dan `role`.
 
-**Hasil yang Diharapkan:**
-
-Tiga objek mahasiswa berhasil dibuat dengan data yang berbeda. Setiap objek memiliki data masing-masing meskipun berasal dari class yang sama.
-
-**Bukti Screenshot:**
-
-![screenshot 01](screenshot/01.png)
-
-### 2. Latihan 2 – Membuat Form Dinamis
-
-Pada latihan kedua dibuat class `Form` yang berfungsi untuk menghasilkan formulir secara dinamis.
-
-Form dapat menghasilkan berbagai jenis input berdasarkan parameter yang diberikan, seperti text, textarea, select, radio, checkbox, password, dan date.
-
-**Pengerjaan:**
-
-Membuat class `Form` yang memiliki method untuk menambahkan field dan menampilkan formulir.
-
-File yang digunakan meliputi `Form.php`, `form_input.php`, dan `proses_form.php`.
-
-**Penjelasan:**
-
-Method `addField()` digunakan untuk menambahkan elemen input ke dalam formulir. Selanjutnya, method `displayForm()` digunakan untuk menampilkan seluruh elemen formulir yang telah ditambahkan.
-
-Pengujian dilakukan dengan memasukkan data melalui berbagai jenis input dan mengirimkannya menggunakan metode POST.
-
-**Hasil yang Diharapkan:**
-
-Form dinamis berhasil dibuat dan dapat menampilkan berbagai jenis elemen input. Data yang dimasukkan dapat diterima oleh file pemrosesan form.
-
-**Bukti Screenshot:**
-
-![screenshot 02](screenshot/02.png)
-![screenshot 03](screenshot/03.png)
-
-### 3. Latihan 3 – Membuat Class Database
-
-Pada latihan ketiga dibuat class `Database` untuk menghubungkan aplikasi PHP dengan database MySQL.
-
-Class ini digunakan untuk mengelola koneksi dan menjalankan operasi database.
-
-**Pengerjaan:**
-
-Membuat database `latihan_oop` melalui phpMyAdmin dan tabel `users` dengan struktur sebagai berikut:
+Perintah SQL yang digunakan sesuai modul adalah:
 
 ```sql
-CREATE DATABASE latihan_oop;
-
-USE latihan_oop;
-
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    nama VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL
-);
+ALTER TABLE users
+ADD COLUMN password_hash VARCHAR(255) NOT NULL,
+ADD COLUMN role VARCHAR(20) NOT NULL DEFAULT 'user';
 ```
 
-Selanjutnya membuat file konfigurasi database dan class Database.
+Keterangan kolom tambahan:
+
+- `password_hash` digunakan untuk menyimpan password yang telah di-hash.
+- `role` digunakan untuk menentukan hak akses pengguna, seperti `admin` dan `user`.
+
+Modul juga menjelaskan bahwa jika tabel sudah berisi data, penambahan kolom password harus dilakukan secara bertahap. Password akun lama perlu diisi menggunakan hash sebelum kolom tersebut diubah menjadi `NOT NULL`.
+
+Selain itu, email perlu memiliki indeks `UNIQUE` agar satu alamat email tidak digunakan untuk beberapa akun.
+
+**Hasil Praktikum:**
+
+Struktur tabel `users` berhasil disesuaikan untuk mendukung proses registrasi dan login. Database kini dapat menyimpan identitas pengguna, password hash, serta role pengguna.
+
+**Dokumentasi:**
+
+![screenshot 17](screenshot/17.png)
+
+*Gambar 1. Struktur tabel users pada database setelah penambahan kolom password_hash dan role.*
+
+## 2. Memperluas Class Database
 
 **Penjelasan:**
 
-Class Database berfungsi sebagai penghubung antara aplikasi PHP dengan MySQL. Melalui class ini, aplikasi dapat mengambil data, menambahkan data, mengubah data, dan menghapus data.
+Pada tahap ini file `class/Database.php` dari Praktikum 10 dikembangkan untuk mendukung proses autentikasi.
 
-Pengujian dilakukan melalui file `test_database.php` untuk memastikan koneksi berhasil dan operasi database dapat dijalankan.
+Class Database yang sudah ada tetap dipertahankan, termasuk constructor, properti koneksi, konfigurasi database, dan method CRUD sebelumnya.
 
-**Hasil yang Diharapkan:**
+Kemudian ditambahkan dua method baru, yaitu:
 
-Class Database berhasil dibuat dan aplikasi dapat terhubung dengan database MySQL. Operasi pengelolaan data dapat dijalankan sesuai kebutuhan.
+**a. findUserByEmail($email)**
 
-**Bukti Screenshot:**
+Method ini digunakan untuk mencari data pengguna berdasarkan alamat email. Sistem menggunakan prepared statement agar input email dapat diproses dengan lebih aman.
 
-![screenshot 04](screenshot/04.png)
-![screenshot 05](screenshot/05.png)
-![screenshot 06](screenshot/06.png)
-![screenshot 07](screenshot/07.png)
+Data yang diambil meliputi ID, nama, email, password hash, dan role pengguna.
 
-### 4. Tugas Integrasi – Aplikasi CRUD Modular
+**b. registerUser($nama, $email, $passwordHash)**
 
-Pada tugas integrasi dilakukan penggabungan class Form dan Database ke dalam aplikasi CRUD dengan struktur yang lebih modular.
+Method ini digunakan untuk menyimpan data pengguna baru ke dalam tabel `users`. Role pengguna baru ditentukan secara otomatis menjadi `user`.
 
-Aplikasi disusun dengan memisahkan class, module, template, konfigurasi, dan file utama.
+Penyimpanan dilakukan menggunakan prepared statement dengan parameter nama, email, password hash, dan role.
 
-**Pengerjaan:**
+**Hasil Praktikum:**
 
-1. Membuat struktur folder project.
-2. Menyimpan class Form dan Database di folder `class`.
-3. Menyiapkan konfigurasi database pada `config.php`.
-4. Membuat template header, sidebar, dan footer.
-5. Membuat halaman User untuk menampilkan data.
-6. Membuat halaman Tambah User.
-7. Membuat halaman Ubah User.
-8. Membuat halaman Hapus User.
-9. Membuat routing pada `index.php`.
-10. Menguji fitur CRUD melalui browser.
+Class Database berhasil diperluas dengan method yang mendukung proses registrasi dan login. Dengan demikian, pengelolaan data pengguna dapat dilakukan melalui satu class database yang digunakan bersama oleh aplikasi.
+
+**Dokumentasi:**
+
+![screenshot 18](screenshot/18.png)
+
+*Gambar 2. Penambahan method findUserByEmail() dan registerUser() pada class Database untuk mendukung proses autentikasi pengguna.*
+
+## 3. Membuat Class Auth
 
 **Penjelasan:**
 
-Pada aplikasi ini, file `index.php` digunakan sebagai pusat pengaturan halaman. Setiap halaman didaftarkan dalam array `$routes`, kemudian dipanggil berdasarkan URL yang diakses.
+Pada tahap ini dibuat file `class/Auth.php` yang berfungsi untuk memusatkan pemeriksaan status login dan hak akses pengguna.
 
-Class Database digunakan untuk mengelola data pengguna, sedangkan template digunakan untuk menyusun tampilan aplikasi agar lebih konsisten.
+Class Auth dibuat agar proses pemeriksaan autentikasi tidak perlu ditulis berulang kali pada setiap halaman aplikasi.
 
-**Hasil yang Diharapkan:**
+Method yang digunakan dalam class Auth adalah:
 
-Aplikasi CRUD berhasil disusun dengan struktur modular. Pengguna dapat mengakses halaman Data User, menambahkan data, mengubah data, dan menghapus data melalui navigasi aplikasi.
+**a. check()**
 
-**Bukti Screenshot:**
+Digunakan untuk memeriksa apakah session pengguna tersedia. Jika terdapat data pengguna dalam session, berarti pengguna sudah login.
 
-![screenshot 08](screenshot/08.png)
-![screenshot 09](screenshot/09.png)
-![screenshot 10](screenshot/10.png)
-![screenshot 11](screenshot/11.png)
+**b. user()**
 
-### 5. Latihan Pengayaan – Class Produk
+Digunakan untuk mengambil informasi pengguna yang tersimpan di dalam session.
 
-Pada latihan pengayaan dibuat class `Produk` untuk mengelola informasi produk.
+**c. requireLogin()**
 
-Class Produk digunakan sebagai penerapan konsep OOP dalam pengelolaan data produk melalui property dan method.
+Digunakan untuk melindungi halaman tertentu. Jika pengguna belum login, sistem akan mengarahkan pengguna ke halaman login.
 
-**Penjelasan:**
+**d. requireRole($role)**
 
-Class Produk berfungsi untuk menyimpan informasi produk dan menyediakan method yang digunakan untuk menampilkan atau mengelola data produk.
+Digunakan untuk memeriksa apakah pengguna memiliki role yang sesuai. Jika role tidak sesuai, sistem akan memberikan respons HTTP 403 sebagai tanda bahwa akses ditolak.
 
-**Hasil yang Diharapkan:**
+Class Auth mengasumsikan bahwa session sudah dimulai sebelumnya oleh file `index.php`.
 
-Class Produk berhasil dibuat dan objek produk dapat digunakan untuk menampilkan informasi sesuai data yang diberikan.
+**Hasil Praktikum:**
 
-**Bukti Screenshot:**
+Class Auth berhasil dibuat untuk mengatur pemeriksaan login dan hak akses. Class ini kemudian digunakan pada router dan halaman yang memerlukan pembatasan akses.
 
-![screenshot 12](screenshot/12.png)
+**Dokumentasi:**
 
-### 6. Latihan Pengayaan – Form Artikel
+![screenshot 19](screenshot/19.png)
+![screenshot 20](screenshot/20.png)
 
-Pada latihan pengayaan berikutnya dibuat form dinamis untuk memasukkan informasi artikel.
+*Gambar 3. Implementasi class Auth yang berisi method check(), user(), requireLogin(), dan requireRole().*
 
-Form digunakan untuk menerima data artikel melalui beberapa elemen input yang dibutuhkan.
+## 4. Memperbarui Front Controller dan Routing
 
 **Penjelasan:**
 
-Data yang dimasukkan melalui formulir diterima oleh aplikasi dan dapat diproses sesuai kebutuhan. Latihan ini mengembangkan pemahaman mengenai penggunaan class Form untuk menghasilkan formulir yang lebih fleksibel.
+Pada tahap ini dilakukan pengembangan terhadap file `index.php` yang berfungsi sebagai front controller aplikasi.
 
-**Hasil yang Diharapkan:**
+Front controller bertugas menerima permintaan halaman dari browser, menentukan route yang diminta, kemudian memanggil file modul sesuai route yang telah terdaftar.
 
-Form artikel berhasil dibuat dan dapat digunakan untuk memasukkan informasi artikel.
+Perubahan yang dilakukan meliputi:
 
-**Bukti Screenshot:**
+1. Memanggil `session_start()` pada bagian awal file sebelum menghasilkan output.
+2. Memuat class Database, Form, dan Auth menggunakan `require_once`.
+3. Membaca alamat URL yang diminta pengguna.
+4. Menambahkan route autentikasi dan dashboard ke dalam daftar whitelist.
+5. Membuat daftar `protectedRoutes` untuk menentukan halaman yang memerlukan login.
+6. Menjalankan `Auth::requireLogin()` sebelum halaman yang dilindungi ditampilkan.
 
-![screenshot 13](screenshot/13.png)
+Pada project ini, route juga disesuaikan dengan halaman yang tersedia, seperti route user, kategori, auth, dashboard, dan halaman Admin.
 
-### 7. Latihan Pengayaan – Modul Kategori dan Routing
+Untuk halaman Admin, dilakukan pemeriksaan role menggunakan `Auth::requireRole('admin')`.
 
-Pada bagian ini dilakukan pengembangan routing untuk menambahkan modul Kategori ke dalam aplikasi.
+**Hasil Praktikum:**
 
-Modul Kategori dikelompokkan ke dalam folder `module/kategori` dan didaftarkan pada array `$routes` di file utama `index.php`.
+Routing berhasil dikembangkan dengan menambahkan halaman autentikasi dan dashboard. Sistem dapat memeriksa status login sebelum memberikan akses terhadap halaman yang dilindungi.
 
-**Kode Routing:**
+Penggunaan whitelist juga membantu mencegah input URL digunakan secara langsung untuk menentukan lokasi file yang akan dipanggil.
 
-```php
-// Routing User
-'user/index'   => 'module/user/index.php',
-'user/tambah'  => 'module/user/tambah.php',
-'user/ubah'    => 'module/user/ubah.php',
-'user/hapus'   => 'module/user/hapus.php',
+**Dokumentasi:**
 
-// Routing Kategori
-'kategori/index'  => 'module/kategori/index.php',
-'kategori/tambah' => 'module/kategori/tambah.php',
-'kategori/ubah'   => 'module/kategori/ubah.php'
-```
+![screenshot 24](screenshot/24.png)
+
+*Gambar 4. Pembaruan file index.php yang memperlihatkan pemanggilan class Auth, penambahan route autentikasi, dan pemeriksaan protectedRoutes.*
+
+## 5. Membuat Modul Registrasi
 
 **Penjelasan:**
 
-Routing digunakan untuk mengatur pemanggilan halaman User dan Kategori melalui satu file utama. Setiap halaman yang akan diakses harus didaftarkan terlebih dahulu ke dalam array `$routes`.
+Pada tahap ini dibuat halaman registrasi pengguna pada file `module/auth/register.php`.
 
-Apabila halaman yang diminta tidak terdaftar, aplikasi menampilkan pesan bahwa halaman tidak ditemukan.
+Halaman registrasi digunakan oleh pengguna baru untuk membuat akun agar dapat menggunakan aplikasi.
 
-**Hasil yang Diharapkan:**
+Formulir registrasi menyediakan beberapa input, yaitu nama, email, password, dan konfirmasi password.
 
-Routing User dan Kategori berhasil didaftarkan sehingga aplikasi dapat mengakses halaman sesuai rute yang telah ditentukan.
+Ketika formulir dikirim menggunakan metode POST, sistem melakukan beberapa validasi:
 
-**Bukti Screenshot:**
+1. Memeriksa apakah nama telah diisi.
+2. Memeriksa apakah format email valid menggunakan `filter_var()`.
+3. Memastikan password memiliki panjang minimal 8 karakter.
+4. Memastikan password dan konfirmasi password sama.
+5. Memeriksa apakah email sudah terdaftar melalui method `findUserByEmail()`.
 
-![screenshot 14](screenshot/14.png)
-![screenshot 15](screenshot/15.png)
-![screenshot 16](screenshot/16.png)
+Jika seluruh data valid, password diproses menggunakan `password_hash()` dengan algoritma `PASSWORD_DEFAULT`. Hasil hash kemudian disimpan ke database melalui method `registerUser()`.
 
-### Kesimpulan Latihan dan Tugas
+Apabila registrasi berhasil, sistem menampilkan pesan bahwa registrasi berhasil dan pengguna dapat melanjutkan ke halaman login.
 
-Berdasarkan latihan dan tugas praktikum yang telah dikerjakan, dapat disimpulkan bahwa konsep OOP membantu menyusun program dengan menggunakan class dan object, sedangkan class Form dan Database membantu mengelola input serta data aplikasi.
+**Hasil Praktikum:**
 
-Integrasi class, template, modul, dan routing menghasilkan struktur aplikasi yang lebih terorganisasi. Dengan demikian, aplikasi dapat dikembangkan dengan lebih mudah karena setiap bagian memiliki fungsi dan tanggung jawab masing-masing.
+Halaman registrasi berhasil dibuat dan dapat digunakan untuk menambahkan akun baru. Sistem juga melakukan validasi agar data yang disimpan sesuai dengan ketentuan.
 
----
+Role pengguna baru ditetapkan menjadi `user` sehingga pengguna tidak dapat memilih role admin melalui registrasi publik.
 
-## H. HASIL PRAKTIKUM
+**Dokumentasi:**
 
-Berdasarkan pengerjaan Praktikum 10, diperoleh beberapa hasil sebagai berikut:
+![screenshot 26](screenshot/26.png)
 
-- **Class dan Object:** Berhasil membuat class Mahasiswa dan menghasilkan beberapa objek dengan data berbeda.
-- **Constructor:** Berhasil memberikan nilai awal pada property ketika objek dibuat.
-- **Method:** Berhasil membuat method untuk menampilkan dan mengubah data.
-- **Form Dinamis:** Berhasil menyusun formulir menggunakan class Form dengan berbagai jenis input.
-- **Database:** Berhasil membuat class Database untuk mengelola koneksi dan operasi database.
-- **CRUD User:** Mengembangkan fitur untuk menampilkan, menambahkan, mengubah, dan menghapus data User.
-- **Template:** Menggunakan header, sidebar, dan footer sebagai tampilan bersama.
-- **Routing User:** Mendaftarkan halaman User melalui file `index.php`.
-- **Routing Kategori:** Menambahkan rute untuk halaman Kategori ke dalam aplikasi.
-- **Modularisasi:** Memisahkan file class, module, template, dan konfigurasi berdasarkan fungsi masing-masing.
+![screenshot 27](screenshot/27.png)
 
-### Daftar Route Aplikasi
+*Gambar 5. Tampilan halaman registrasi yang menyediakan formulir nama, email, password, dan konfirmasi password.*
 
-| No. | Halaman | URL |
+## 6. Membuat Modul Login
+
+**Penjelasan:**
+
+Pada tahap ini dibuat halaman login pada file `module/auth/login.php`.
+
+Halaman login digunakan oleh pengguna yang telah memiliki akun untuk masuk ke dalam aplikasi.
+
+Formulir login menyediakan input email dan password. Setelah formulir dikirim, sistem mengambil data pengguna berdasarkan email menggunakan method `findUserByEmail()`.
+
+Selanjutnya, password yang dimasukkan pengguna diperiksa menggunakan fungsi `password_verify()` dengan membandingkannya terhadap nilai `password_hash` yang tersimpan pada database.
+
+Jika email dan password sesuai, sistem menjalankan beberapa proses:
+
+1. Membuat session ID baru menggunakan `session_regenerate_id(true)`.
+2. Menyimpan ID, nama, email, dan role pengguna ke dalam `$_SESSION["user"]`.
+3. Mengarahkan pengguna ke halaman dashboard.
+
+Jika email atau password tidak sesuai, sistem menampilkan pesan umum bahwa email atau password tidak sesuai.
+
+Pesan tersebut digunakan agar sistem tidak membocorkan informasi apakah email tertentu terdaftar atau tidak.
+
+**Hasil Praktikum:**
+
+Halaman login berhasil dibuat dan dapat memverifikasi identitas pengguna menggunakan data yang tersimpan pada database. Jika login berhasil, session dibuat dan pengguna diarahkan menuju dashboard.
+
+**Dokumentasi:**
+
+![screenshot 28](screenshot/28.png)
+
+![screenshot 29](screenshot/29.png)
+
+## 7. Dashboard dan Logout
+
+Pada bagian ini terdapat dua kegiatan utama, yaitu membuat dashboard terproteksi dan menerapkan fitur logout.
+
+### 7.1 Dashboard Terproteksi
+
+**Penjelasan:**
+
+Dashboard dibuat pada file `module/dashboard/index.php`.
+
+Halaman ini berfungsi sebagai halaman utama setelah pengguna berhasil login. Informasi yang ditampilkan diambil dari session menggunakan method `Auth::user()`.
+
+Informasi yang ditampilkan terdiri dari nama pengguna, email, dan role.
+
+Sebelum dashboard ditampilkan, route dashboard harus diperiksa melalui `Auth::requireLogin()`. Dengan demikian, pengguna yang belum login tidak dapat membuka halaman dashboard secara langsung.
+
+**Hasil Praktikum:**
+
+Dashboard berhasil ditampilkan setelah proses login berhasil. Informasi yang ditampilkan sesuai dengan data pengguna yang tersimpan dalam session.
+
+**Dokumentasi:**
+
+![screenshot 32](screenshot/32.png)
+
+![screenshot 33](screenshot/33.png)
+
+*Gambar 7. Tampilan dashboard yang menampilkan nama, email, dan role pengguna setelah berhasil login.*
+
+### 7.2 Logout
+
+**Penjelasan:**
+
+Logout dibuat pada file `module/auth/logout.php`.
+
+Fitur ini digunakan untuk mengakhiri sesi pengguna ketika memilih menu Logout.
+
+Proses logout dilakukan melalui beberapa langkah:
+
+1. Mengosongkan data session menggunakan `$_SESSION = []`.
+2. Menghapus cookie session jika session menggunakan cookie.
+3. Menghentikan session menggunakan `session_destroy()`.
+4. Mengarahkan pengguna kembali ke halaman login.
+
+Setelah proses logout selesai, data session pengguna tidak lagi tersedia sehingga halaman yang memerlukan autentikasi tidak dapat dibuka sebelum pengguna login kembali.
+
+**Hasil Praktikum:**
+
+Fitur logout berhasil digunakan untuk mengakhiri sesi pengguna dan mengarahkan pengguna ke halaman login.
+
+**Dokumentasi:**
+
+![screenshot 34](screenshot/34.png)
+
+![screenshot 35](screenshot/35.png)
+
+*Gambar 7. Proses logout yang dilakukan untuk menghapus session dan mengakhiri sesi pengguna.*
+
+## 8. Menyesuaikan Navigasi Template
+
+**Penjelasan:**
+
+Pada tahap ini dilakukan penyesuaian terhadap file `template/sidebar.php`.
+
+Tujuan penyesuaian adalah agar menu navigasi dapat ditampilkan sesuai dengan status login pengguna.
+
+Pemeriksaan dilakukan menggunakan method `Auth::check()`.
+
+Jika pengguna belum login, sidebar menampilkan menu:
+- Login.
+- Registrasi.
+
+Jika pengguna sudah login, sidebar menampilkan menu:
+- Dashboard.
+- Data User.
+- Tambah User.
+- Data Kategori.
+- Tambah Kategori.
+- Logout.
+
+Menu yang tersedia juga dapat disesuaikan dengan route yang telah dibuat pada aplikasi.
+
+Modul menekankan bahwa menyembunyikan menu bukan merupakan pengganti pemeriksaan akses di sisi server. Oleh karena itu, halaman yang dilindungi tetap harus menggunakan pemeriksaan autentikasi melalui router.
+
+**Hasil Praktikum:**
+
+Navigasi sidebar berhasil dikembangkan agar dapat menyesuaikan status login pengguna. Pengguna yang belum login hanya melihat menu login dan registrasi, sedangkan pengguna yang sudah login dapat melihat menu aplikasi.
+
+**Dokumentasi:**
+![screenshot 36](screenshot/36.png)
+
+![screenshot 37](screenshot/37.png)
+
+*Gambar 8. Tampilan sidebar setelah pengguna login yang memperlihatkan menu Dashboard, Data User, Data Kategori, dan Logout.*
+
+## 9. Pengujian dan Skenario Praktikum
+
+**Penjelasan:**
+
+Tahap terakhir adalah melakukan pengujian terhadap fitur autentikasi dan manajemen sesi yang telah dibuat.
+
+Pengujian dilakukan untuk memastikan setiap fitur berjalan sesuai dengan fungsi dan ketentuan keamanan aplikasi.
+
+Berikut merupakan skenario pengujian sesuai modul Praktikum 11.
+
+| No. | Skenario Pengujian | Hasil yang Diharapkan |
 |---|---|---|
-| 1 | Data User | `/user/index` |
-| 2 | Tambah User | `/user/tambah` |
-| 3 | Ubah User | `/user/ubah?id=1` |
-| 4 | Hapus User | `/user/hapus?id=1` |
-| 5 | Data Kategori | `/kategori/index` |
-| 6 | Tambah Kategori | `/kategori/tambah` |
-| 7 | Ubah Kategori | `/kategori/ubah?id=1` |
+| 1 | Mengakses `/auth/register` | Form registrasi tampil. |
+| 2 | Registrasi dengan data kosong atau email tidak valid | Sistem menolak data. |
+| 3 | Memasukkan password kurang dari 8 karakter | Registrasi ditolak. |
+| 4 | Mendaftarkan email yang sudah digunakan | Sistem menampilkan pesan email sudah terdaftar. |
+| 5 | Melakukan registrasi dengan data valid | Data tersimpan dan password berbentuk hash. |
+| 6 | Login menggunakan password salah | Login ditolak dengan pesan umum. |
+| 7 | Login menggunakan data benar | Session dibuat dan dashboard terbuka. |
+| 8 | Mengakses dashboard tanpa login | Pengguna diarahkan ke halaman login. |
+| 9 | Melakukan refresh dashboard | Status login tetap aktif. |
+| 10 | Logout kemudian membuka dashboard | Session berakhir dan akses ditolak. |
+| 11 | Mengakses route yang tidak terdaftar | Router menampilkan halaman 404. |
+| 12 | Role user membuka route admin | Server menolak akses dengan status 403. |
 
-Contoh alamat lengkap:
+### 9.1 Pengujian Hash Password
 
-```text
-http://localhost/lab10_php_oop/user/index
-http://localhost/lab10_php_oop/user/tambah
-http://localhost/lab10_php_oop/kategori/index
-http://localhost/lab10_php_oop/kategori/tambah
+Pengujian dilakukan dengan membuka tabel `users` melalui phpMyAdmin. Pemeriksaan dilakukan pada kolom `password_hash` untuk memastikan password telah disimpan dalam bentuk hash dan bukan teks biasa.
+
+Hasil pengujian menunjukkan bahwa password telah diproses menggunakan fungsi `password_hash()` sebelum disimpan ke database.
+
+**Dokumentasi:**
+![screenshot 43](screenshot/43.png)
+
+*Gambar 9. Pemeriksaan kolom password_hash pada tabel users melalui phpMyAdmin.*
+
+### 9.2 Pengayaan Role
+
+Pada tahap pengayaan dilakukan penambahan hak akses berdasarkan role pengguna.
+
+Route `admin/kelola` ditambahkan ke dalam whitelist, kemudian sistem menjalankan pemeriksaan menggunakan `Auth::requireRole('admin')`.
+
+Pengaturan role akun pengujian dilakukan melalui phpMyAdmin. Contoh perintah SQL sesuai modul:
+
+```sql
+UPDATE users
+SET role = 'admin'
+WHERE email = 'admin@example.com';
 ```
 
----
+Pengujian dilakukan dengan menggunakan akun admin dan akun user. Akun admin dapat mengakses halaman khusus Admin, sedangkan akun user tidak diperbolehkan membuka halaman tersebut dan mendapatkan respons 403.
 
+**Hasil Praktikum:**
 
-## I. JAWABAN PERTANYAAN PEMAHAMAN
+Pengujian menunjukkan bahwa sistem dapat membedakan hak akses berdasarkan role pengguna. Pembatasan akses dilakukan di sisi server sehingga pengguna tidak dapat memperoleh hak administrator hanya dengan mengubah alamat URL.
 
-### 1. Jelaskan perbedaan class dan object dengan contoh.
+**Dokumentasi:**
 
-Class merupakan cetak biru atau rancangan yang digunakan untuk membuat sebuah objek. Di dalam class terdapat property dan method yang menentukan data serta perilaku objek. Sedangkan object merupakan hasil atau instance yang dibuat dari sebuah class menggunakan operator `new`.
+![screenshot 44](screenshot/44.png)
 
-Contohnya, class `Mobil` digunakan sebagai rancangan yang memiliki property warna, merk, dan harga. Dari class tersebut dapat dibuat beberapa objek mobil dengan nilai yang berbeda.
+![screenshot 45](screenshot/45.png)
 
-**Contoh kode:**
+*Gambar 9. Pengujian akses halaman khusus Admin menggunakan akun dengan role admin.*
 
-```php
-<?php
+![screenshot 46](screenshot/46.png)
 
-class Mobil {
-    public $warna;
-    public $merk;
-    public $harga;
-}
+*Gambar 14. Pengujian akses halaman Admin menggunakan akun dengan role user yang menghasilkan penolakan akses 403.*
 
-$mobilA = new Mobil();
-$mobilA->warna = "Merah";
-$mobilA->merk = "Toyota";
-$mobilA->harga = 250000000;
+# C. JAWABAN PERTANYAAN PEMAHAMAN
 
-$mobilB = new Mobil();
-$mobilB->warna = "Hitam";
-$mobilB->merk = "Honda";
-$mobilB->harga = 200000000;
+## 1. Apa perbedaan autentikasi dan otorisasi?
 
-?>
-```
+Autentikasi adalah proses untuk memastikan identitas pengguna yang ingin masuk ke dalam aplikasi. Proses ini biasanya dilakukan dengan memeriksa email dan password yang dimasukkan pengguna.
 
-Pada contoh tersebut, `Mobil` merupakan class, sedangkan `$mobilA` dan `$mobilB` merupakan object. Keduanya dibuat dari class yang sama, tetapi mempunyai data yang berbeda.
+Sedangkan otorisasi adalah proses untuk menentukan hak akses pengguna setelah identitasnya berhasil diverifikasi.
 
-### 2. Apa fungsi constructor dan kapan `__construct()` dijalankan?
+Contohnya, autentikasi dilakukan ketika pengguna memasukkan email dan password untuk login, sedangkan otorisasi dilakukan untuk menentukan apakah pengguna memiliki hak akses sebagai Admin atau User.
 
-Constructor merupakan method khusus di dalam class yang digunakan untuk memberikan nilai awal pada property suatu objek. Dalam PHP, constructor ditulis menggunakan nama `__construct()`.
+## 2. Mengapa password tidak boleh disimpan sebagai teks biasa?
 
-Method `__construct()` akan dijalankan secara otomatis ketika sebuah objek dibuat menggunakan operator `new`. Dengan adanya constructor, nilai property dapat langsung diberikan saat objek dibuat tanpa harus mengisi setiap property secara terpisah.
+Password tidak boleh disimpan sebagai teks biasa karena dapat membahayakan keamanan akun pengguna apabila database diakses oleh pihak yang tidak bertanggung jawab.
 
-**Contoh kode:**
+Jika password disimpan dalam bentuk asli, pihak lain dapat langsung mengetahui password tersebut. Oleh karena itu, password harus disimpan dalam bentuk hash menggunakan fungsi `password_hash()`.
 
-```php
-<?php
+Dengan demikian, password asli tidak disimpan secara langsung di dalam database sehingga keamanan informasi pengguna lebih terjaga.
 
-class Mahasiswa {
-    private $nim;
-    private $nama;
-    private $programStudi;
+## 3. Apa perbedaan password_hash() dan password_verify()?
 
-    public function __construct($nim, $nama, $programStudi) {
-        $this->nim = $nim;
-        $this->nama = $nama;
-        $this->programStudi = $programStudi;
-    }
-}
+`password_hash()` merupakan fungsi PHP yang digunakan untuk mengubah password menjadi bentuk hash sebelum disimpan ke database.
 
-$mahasiswa1 = new Mahasiswa(
-    "312510045",
-    "Anggun",
-    "Informatika"
-);
+Sedangkan `password_verify()` digunakan untuk memeriksa apakah password yang dimasukkan pengguna sesuai dengan hash password yang tersimpan di database.
 
-?>
-```
+Jadi, `password_hash()` digunakan pada proses registrasi untuk mengamankan password, sedangkan `password_verify()` digunakan pada proses login untuk memverifikasi password pengguna.
 
-Pada contoh tersebut, constructor dijalankan ketika objek `$mahasiswa1` dibuat. Nilai NIM, nama, dan program studi langsung dimasukkan ke dalam property objek melalui parameter constructor.
+## 4. Apa fungsi session_start() dan mengapa dipanggil sebelum output?
 
-### 3. Jelaskan perbedaan public, private, dan protected.
+Fungsi `session_start()` digunakan untuk memulai session baru atau melanjutkan session yang sudah ada. Session memungkinkan aplikasi menyimpan dan mengakses informasi pengguna selama sesi berlangsung.
 
-`public`, `private`, dan `protected` merupakan access modifier atau pengatur hak akses yang digunakan untuk menentukan bagian mana dari class yang dapat diakses.
+Fungsi ini harus dipanggil sebelum menghasilkan output HTML karena PHP perlu mengirimkan header HTTP untuk mengelola session.
 
-Perbedaannya adalah sebagai berikut:
+Jika `session_start()` dipanggil setelah output dikirimkan, aplikasi dapat mengalami kesalahan seperti `Headers already sent`.
 
-- **Public:** Property atau method dapat diakses dari dalam maupun luar class.
-- **Private:** Property atau method hanya dapat diakses dari dalam class yang mendeklarasikannya.
-- **Protected:** Property atau method dapat diakses dari dalam class itu sendiri dan class turunannya.
+Oleh karena itu, pada aplikasi Praktikum 11, `session_start()` diletakkan di bagian awal file `index.php`.
 
-Contohnya, pada class `Mobil`, property warna, merk, dan harga dapat dibuat menggunakan `private` agar tidak dapat diubah secara langsung dari luar class. Perubahan data dilakukan melalui method yang disediakan.
+## 5. Mengapa session_regenerate_id(true) dipanggil setelah login?
 
-**Contoh kode:**
+Fungsi `session_regenerate_id(true)` digunakan untuk membuat session ID baru setelah pengguna berhasil login dan menghapus session ID yang lama.
 
-```php
-<?php
+Hal ini dilakukan untuk meningkatkan keamanan aplikasi dan membantu mencegah serangan session fixation, yaitu kondisi ketika pihak lain mencoba menggunakan session ID yang telah diketahui sebelumnya.
 
-class Mobil {
-    private $warna;
-    protected $merk;
-    public $harga;
+Dengan mengganti session ID setelah login, pengelolaan sesi pengguna menjadi lebih aman.
 
-    public function tampilkanInfo() {
-        echo $this->warna;
-        echo $this->merk;
-        echo $this->harga;
-    }
-}
+## 6. Data apa yang layak disimpan ke session?
 
-?>
-```
-
-Penggunaan visibility membantu mengatur akses terhadap data sehingga perubahan property dapat dikendalikan sesuai kebutuhan program.
-
-### 4. Apa fungsi `$this` di dalam method class?
-
-`$this` merupakan referensi yang digunakan untuk mengakses objek saat ini di dalam sebuah class. `$this` digunakan untuk mengakses property maupun method yang dimiliki oleh objek tersebut.
-
-Dengan menggunakan `$this`, sebuah method dapat membaca atau mengubah nilai property yang dimiliki objek yang sedang menjalankan method tersebut.
-
-**Contoh kode:**
-
-```php
-<?php
-
-class Mobil {
-    private $warna;
-
-    public function gantiWarna($warnaBaru) {
-        $this->warna = $warnaBaru;
-    }
-
-    public function tampilkanWarna() {
-        echo "Warna mobil: " . $this->warna;
-    }
-}
-
-$mobilA = new Mobil();
-
-$mobilA->gantiWarna("Merah");
-$mobilA->tampilkanWarna();
-
-?>
-```
-
-Pada contoh tersebut, `$this->warna` digunakan untuk mengubah dan mengambil nilai property warna milik objek `$mobilA`.
-
-### 5. Mengapa class library tidak langsung menghasilkan halaman ketika file class dibuka?
-
-Class library merupakan file yang berisi definisi class, property, dan method yang dapat digunakan kembali oleh file aplikasi lainnya. Class library dibuat sebagai tempat penyimpanan fungsi atau komponen program, bukan sebagai halaman yang langsung menampilkan tampilan website.
-
-Untuk menggunakan class library, file class harus dimuat terlebih dahulu menggunakan `include` atau `require_once`. Setelah itu, program membuat objek menggunakan operator `new` dan memanggil method yang dibutuhkan.
-
-**Contoh kode:**
-
-```php
-<?php
-
-require_once __DIR__ . '/class/Form.php';
-
-$form = new Form("simpan.php", "Simpan Data");
-
-$form->addField("nama", "Nama Lengkap");
-
-$form->displayForm();
-
-?>
-```
-
-Pada contoh tersebut, `Form.php` hanya berisi definisi class. Tampilan formulir baru dihasilkan ketika objek dibuat dan method `displayForm()` dipanggil dari halaman aplikasi.
-
-### 6. Jelaskan alur penggunaan class Form dari membuat object hingga menampilkan form.
-
-Class Form digunakan untuk menghasilkan elemen formulir secara dinamis berdasarkan field yang ditambahkan.
-
-Alur penggunaannya dimulai dengan memanggil file `Form.php` menggunakan `require_once`. Setelah itu, dibuat objek Form menggunakan operator `new`. Selanjutnya, method `addField()` digunakan untuk menambahkan elemen input yang dibutuhkan, seperti text, password, textarea, select, radio, dan checkbox.
-
-Setelah semua field ditambahkan, method `displayForm()` dipanggil untuk menampilkan formulir pada halaman.
-
-**Contoh kode:**
-
-```php
-<?php
-
-require_once __DIR__ . '/class/Form.php';
-
-// Membuat objek Form
-$form = new Form("", "Simpan Data");
-
-// Menambahkan field
-$form->addField("nama", "Nama Lengkap");
-$form->addField("email", "Email");
-$form->addField("password", "Password", "password");
-
-// Menampilkan form
-$form->displayForm();
-
-?>
-```
-
-**Penjelasan alur:**
-
-1. `require_once` digunakan untuk memuat class Form.
-2. `new Form()` digunakan untuk membuat objek Form.
-3. `addField()` digunakan untuk menambahkan elemen input ke dalam form.
-4. `displayForm()` digunakan untuk menampilkan seluruh elemen form yang telah dibuat.
-
-Dengan cara tersebut, formulir dapat dibuat lebih fleksibel karena elemen input dapat ditambahkan sesuai kebutuhan tanpa harus menuliskan struktur HTML secara berulang.
-
-### 7. Apa tanggung jawab class Database?
-
-Class Database bertanggung jawab untuk mengelola hubungan antara aplikasi PHP dengan database MySQL. Class ini menjadi bagian yang menangani proses koneksi dan operasi pengelolaan data.
-
-Berdasarkan materi praktikum, class Database memiliki tanggung jawab untuk:
-
-- Membuat koneksi ke database MySQL.
-- Menjalankan query SQL.
-- Mengambil data dari database.
-- Menambahkan data baru.
-- Mengubah data yang sudah tersimpan.
-- Menghapus data dari database.
-- Mengelola hasil operasi database.
-
-Contohnya, pada aplikasi CRUD User, class Database digunakan untuk mengambil seluruh data pengguna melalui method `getAllUsers()`, menambahkan data melalui `insertUser()`, serta menghapus data melalui `deleteUser()`.
-
-Dengan adanya class Database, proses pengelolaan database dapat dipusatkan dalam satu class sehingga halaman aplikasi tidak perlu menuliskan ulang kode koneksi dan query yang sama.
-
-### 8. Mengapa konfigurasi koneksi dipisahkan dari class Database?
-
-Konfigurasi koneksi database dipisahkan dari class Database agar pengaturan koneksi dapat dikelola secara terpusat dan tidak bercampur dengan proses pengolahan data.
-
-File konfigurasi biasanya berisi informasi seperti host, username, password, dan nama database. Sementara itu, class Database bertugas menggunakan konfigurasi tersebut untuk membuat koneksi dan menjalankan operasi database.
-
-Pemisahan ini memberikan beberapa manfaat, yaitu:
-
-- Mempermudah perubahan pengaturan koneksi database.
-- Mengurangi pengulangan penulisan konfigurasi.
-- Membuat class Database lebih terstruktur.
-- Memudahkan pemeliharaan dan pengembangan aplikasi.
-- Memisahkan tanggung jawab konfigurasi dan pengelolaan data.
-
-Dengan demikian, apabila terjadi perubahan nama database atau pengaturan koneksi, pengembang cukup memperbarui file konfigurasi tanpa harus mengubah seluruh bagian class Database.
-
-### 9. Apa perbedaan module dan template?
-
-Module dan template memiliki fungsi yang berbeda dalam struktur aplikasi modular.
-
-**Module** merupakan bagian aplikasi yang berisi fitur atau proses tertentu. Module digunakan untuk mengelompokkan halaman berdasarkan fungsi, seperti pengelolaan User, Artikel, atau Kategori.
-
-Contohnya, folder `module/user/` berisi file untuk menampilkan data user, menambahkan user, mengubah user, dan menghapus user.
-
-Sementara itu, **template** merupakan bagian tampilan yang digunakan bersama oleh beberapa halaman aplikasi. Template berfungsi untuk menjaga konsistensi tampilan sehingga struktur halaman tidak perlu dibuat berulang kali.
-
-Contohnya, folder `template/` berisi:
-
-- `header.php` untuk bagian atas halaman.
-- `sidebar.php` untuk menu navigasi.
-- `footer.php` untuk bagian bawah halaman.
-
-Jadi, module berfokus pada fitur dan proses aplikasi, sedangkan template berfokus pada tampilan yang digunakan bersama oleh berbagai halaman.
-
-### 10. Apa fungsi index.php sebagai front controller?
-
-File `index.php` sebagai front controller berfungsi sebagai pintu masuk utama aplikasi yang menerima dan mengatur permintaan halaman dari pengguna.
-
-Setiap permintaan halaman akan diarahkan terlebih dahulu ke file `index.php`. Selanjutnya, file tersebut membaca alamat URL, menentukan module dan halaman yang diminta, memeriksa route yang tersedia, kemudian memanggil file module yang sesuai.
-
-Dalam praktikum ini, routing dilakukan menggunakan array `$routes` sebagai daftar halaman yang diperbolehkan untuk diakses.
+Data yang layak disimpan ke session adalah informasi pengguna yang diperlukan selama menggunakan aplikasi.
 
 Contohnya:
+- ID pengguna.
+- Nama pengguna.
+- Email pengguna.
+- Role atau hak akses pengguna.
 
-```php
-<?php
+Data tersebut digunakan untuk mengenali pengguna yang sedang login dan menentukan hak aksesnya.
 
-$routes = [
-    "user/index" => __DIR__ . "/module/user/index.php",
-    "user/tambah" => __DIR__ . "/module/user/tambah.php",
-    "user/ubah" => __DIR__ . "/module/user/ubah.php"
-];
+Password asli maupun password hash tidak perlu disimpan ke dalam session karena dapat menimbulkan risiko keamanan.
 
-$route = "user/index";
+## 7. Mengapa route dashboard harus diperiksa di sisi server?
 
-if (isset($routes[$route])) {
-    require $routes[$route];
-} else {
-    echo "404 - Halaman Tidak Ditemukan";
-}
+Route dashboard harus diperiksa di sisi server agar hanya pengguna yang sudah berhasil login yang dapat mengakses halaman tersebut.
 
-?>
-```
+Jika pemeriksaan hanya dilakukan pada tampilan atau menu navigasi, pengguna masih dapat mencoba membuka dashboard secara langsung melalui URL browser.
 
-Dengan adanya front controller, pengaturan halaman dapat dilakukan melalui satu file utama sehingga struktur aplikasi menjadi lebih terorganisasi.
+Oleh karena itu, aplikasi harus menggunakan pemeriksaan autentikasi seperti `Auth::requireLogin()` pada route yang dilindungi.
 
-### 11. Bagaimana .htaccess meneruskan URL ke index.php?
+Dengan pemeriksaan tersebut, pengguna yang belum login akan diarahkan ke halaman login sehingga akses dashboard tetap terlindungi.
 
-File `.htaccess` digunakan untuk mengatur URL Rewrite sehingga alamat halaman dapat dibuat lebih sederhana tanpa harus menuliskan nama file `index.php` secara langsung.
+## 8. Apa perbedaan menyembunyikan menu dan membatasi akses route?
 
-Pada praktikum ini, `.htaccess` menggunakan modul `mod_rewrite` Apache untuk meneruskan permintaan URL ke file `index.php`.
+Menyembunyikan menu merupakan pengaturan tampilan navigasi agar menu tertentu tidak terlihat oleh pengguna yang tidak memiliki hak akses.
 
-Contoh konfigurasi:
+Sedangkan membatasi akses route merupakan pemeriksaan keamanan di sisi server untuk memastikan pengguna benar-benar memiliki izin membuka halaman tertentu.
 
-```apache
-<IfModule mod_rewrite.c>
-    RewriteEngine On
-    RewriteBase /lab10_php_oop/
+Menyembunyikan menu saja tidak cukup karena pengguna masih dapat mencoba mengakses halaman melalui URL secara langsung.
 
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
+Oleh karena itu, aplikasi harus tetap menerapkan pemeriksaan autentikasi dan otorisasi pada router atau server menggunakan method seperti `Auth::requireLogin()` dan `Auth::requireRole()`.
 
-    RewriteRule ^(.*)$ index.php/$1 [QSA,L]
-</IfModule>
-```
+## 9. Mengapa role tidak boleh dipilih bebas saat registrasi publik?
 
-**Penjelasan:**
+Role tidak boleh dipilih bebas saat registrasi publik karena pengguna dapat memilih role Admin dan memperoleh hak akses yang seharusnya hanya dimiliki administrator.
 
-- `RewriteEngine On` digunakan untuk mengaktifkan URL Rewrite.
-- `RewriteBase` menentukan dasar lokasi folder project.
-- `RewriteCond %{REQUEST_FILENAME} !-f` memeriksa agar permintaan bukan file yang sudah tersedia.
-- `RewriteCond %{REQUEST_FILENAME} !-d` memeriksa agar permintaan bukan direktori yang sudah tersedia.
-- `RewriteRule` mengarahkan permintaan URL ke `index.php` dengan menyertakan bagian alamat yang diminta.
+Hal tersebut dapat membahayakan keamanan aplikasi karena pengguna biasa berpotensi mengakses halaman dan fitur khusus Admin.
 
-Dengan konfigurasi tersebut, URL seperti `/user/index` dapat diteruskan ke front controller untuk diproses oleh sistem routing.
+Oleh karena itu, role pengguna baru sebaiknya ditentukan secara otomatis oleh sistem menjadi `user`. Pengaturan role Admin hanya dilakukan melalui proses yang memiliki otorisasi, misalnya melalui pengelolaan database oleh administrator.
 
-Agar dapat bekerja, modul `mod_rewrite` harus aktif dan Apache harus mengizinkan penggunaan `.htaccess`.
+## 10. Jelaskan alur login hingga dashboard ditampilkan.
 
-### 12. Mengapa router perlu whitelist route?
+Alur login hingga dashboard ditampilkan adalah sebagai berikut:
 
-Whitelist route merupakan daftar alamat halaman yang telah ditentukan dan diperbolehkan untuk diakses melalui aplikasi.
+1. Pengguna membuka halaman login melalui browser.
+2. Pengguna memasukkan email dan password pada formulir login.
+3. Sistem menerima data yang dikirim menggunakan metode POST.
+4. Sistem mencari data pengguna berdasarkan email melalui database menggunakan method `findUserByEmail()`.
+5. Setelah data pengguna ditemukan, sistem memeriksa password menggunakan fungsi `password_verify()`.
+6. Jika password benar, sistem membuat session ID baru menggunakan `session_regenerate_id(true)`.
+7. Sistem menyimpan informasi pengguna berupa ID, nama, email, dan role ke dalam `$_SESSION["user"]`.
+8. Sistem mengarahkan pengguna ke halaman dashboard.
+9. Router memeriksa status login pengguna melalui `Auth::requireLogin()`.
+10. Jika autentikasi berhasil, halaman dashboard ditampilkan dengan informasi pengguna yang diambil dari session.
 
-Router perlu menggunakan whitelist agar sistem hanya memanggil file yang telah didaftarkan. Dengan demikian, pengguna tidak dapat secara bebas menentukan file PHP yang akan dijalankan melalui alamat URL.
-
-Apabila route yang diminta tidak terdapat dalam daftar whitelist, sistem akan menampilkan halaman 404.
-
-Contohnya:
-
-```php
-<?php
-
-$routes = [
-    "user/index" => "module/user/index.php",
-    "user/tambah" => "module/user/tambah.php",
-    "user/ubah" => "module/user/ubah.php"
-];
-
-$route = "user/index";
-
-if (isset($routes[$route])) {
-    require __DIR__ . "/" . $routes[$route];
-} else {
-    http_response_code(404);
-    echo "404 - Halaman Tidak Ditemukan";
-}
-
-?>
-```
-
-Penggunaan whitelist membantu mencegah pemanggilan file yang tidak direncanakan dan membuat pengaturan akses halaman menjadi lebih aman serta terkontrol.
-
-### 13. Apa risiko SQL Injection dan bagaimana prepared statement membantu menguranginya?
-
-SQL Injection merupakan salah satu risiko keamanan database yang terjadi ketika masukan pengguna dapat memengaruhi struktur perintah SQL yang dijalankan oleh aplikasi.
-
-Risiko ini dapat muncul apabila data dari pengguna langsung digabungkan ke dalam string query tanpa pengamanan yang tepat. Akibatnya, masukan tertentu dapat mengubah maksud perintah SQL dan menyebabkan akses atau perubahan data yang tidak diinginkan.
-
-Prepared statement membantu mengurangi risiko tersebut dengan memisahkan perintah SQL dari nilai yang dimasukkan pengguna. Nilai masukan dikirim melalui parameter sehingga diperlakukan sebagai data, bukan sebagai bagian dari perintah SQL.
-
-**Contoh penggunaan prepared statement dengan MySQLi:**
-
-```php
-<?php
-
-$stmt = $this->conn->prepare(
-    "INSERT INTO users (nama, email) VALUES (?, ?)"
-);
-
-$stmt->bind_param("ss", $nama, $email);
-
-$stmt->execute();
-
-?>
-```
-
-Pada contoh tersebut, tanda `?` digunakan sebagai tempat parameter. Method `bind_param()` menghubungkan nilai nama dan email dengan parameter yang tersedia.
-
-Dengan prepared statement, proses pengolahan data menjadi lebih aman dibandingkan menggabungkan masukan pengguna secara langsung ke dalam string SQL. Penggunaan prepared statement tetap perlu disertai validasi input dan pengaturan hak akses database yang sesuai.
-
-### 14. Jelaskan alur request browser hingga konten modul ditampilkan.
-
-Alur request browser hingga konten modul ditampilkan dimulai ketika pengguna membuka alamat URL melalui browser. Browser kemudian mengirimkan request kepada web server Apache.
-
-Apabila URL Rewrite digunakan, Apache akan memeriksa aturan pada file `.htaccess` dan meneruskan permintaan ke file `index.php`. File `index.php` kemudian membaca alamat URL, menentukan module dan halaman yang diminta, serta memeriksa apakah route tersebut telah terdaftar pada whitelist.
-
-Jika route ditemukan, sistem memanggil template header, kemudian memuat file module yang sesuai. Module menjalankan proses yang diperlukan dengan bantuan class library, seperti Form untuk menghasilkan formulir dan Database untuk mengelola data.
-
-Setelah konten module selesai diproses, template footer dipanggil untuk melengkapi tampilan halaman. Hasil akhirnya dikirimkan kembali oleh server kepada browser dalam bentuk halaman HTML.
-
-**Urutan alur request:**
-
-1. Pengguna membuka URL melalui browser.
-2. Browser mengirimkan request ke Apache.
-3. Apache memproses aturan URL Rewrite pada `.htaccess`.
-4. Permintaan diteruskan ke `index.php` sebagai front controller.
-5. Router membaca URL dan menentukan module serta halaman.
-6. Router memeriksa route menggunakan whitelist.
-7. Template header dimuat.
-8. File module yang sesuai dipanggil.
-9. Module menggunakan class library seperti Form dan Database jika diperlukan.
-10. Template footer dimuat.
-11. Server mengirimkan hasil halaman kepada browser.
-
-Dengan alur tersebut, setiap bagian aplikasi memiliki tanggung jawab masing-masing. Browser mengirimkan permintaan, router menentukan halaman, module menjalankan fitur, class library membantu proses aplikasi, dan template mengatur tampilan halaman yang diberikan kepada pengguna.
+Apabila email atau password tidak sesuai, sistem akan menampilkan pesan kesalahan dan pengguna harus melakukan login kembali menggunakan data yang benar.
 
 ---
 
-## J. KESIMPULAN
+# D. KESIMPULAN
 
-Berdasarkan pelaksanaan Praktikum 10 mengenai PHP OOP dan Framework Modular, dapat disimpulkan bahwa pemrograman berorientasi objek merupakan salah satu pendekatan yang dapat digunakan untuk membuat aplikasi PHP menjadi lebih terstruktur. Melalui penerapan class, object, property, method, constructor, dan enkapsulasi, program dapat disusun berdasarkan fungsi dan tanggung jawab masing-masing objek.
+Berdasarkan pelaksanaan Praktikum 11 tentang Autentikasi dan Manajemen Sesi PHP, dapat disimpulkan bahwa sistem autentikasi merupakan bagian penting dalam pengembangan aplikasi web untuk memastikan identitas pengguna dan mengatur hak akses terhadap halaman tertentu.
 
-Pada praktikum ini juga dipelajari pembuatan form dinamis menggunakan class Form serta pengelolaan database menggunakan class Database. Kedua class tersebut kemudian diterapkan dalam pengembangan aplikasi CRUD yang memiliki fungsi untuk menampilkan, menambahkan, mengubah, dan menghapus data pengguna.
+Melalui praktikum ini, aplikasi dari Praktikum 10 berhasil dikembangkan dengan menambahkan fitur registrasi, login, logout, pengelolaan session, dashboard, serta pembatasan hak akses berdasarkan role Admin dan User.
 
-Selain itu, penerapan template dan routing membantu memisahkan bagian tampilan serta pengaturan halaman aplikasi. Pengelompokan file ke dalam folder class, module, dan template membuat struktur project lebih terorganisasi dan memudahkan proses pengembangan.
+Penerapan fungsi `password_hash()` dan `password_verify()` digunakan untuk menjaga keamanan password pengguna. Selain itu, penggunaan `session_start()` dan `session_regenerate_id(true)` membantu mengelola sesi pengguna, sedangkan class Auth digunakan untuk memeriksa status login dan hak akses.
 
-Dengan selesainya praktikum ini, mahasiswa diharapkan mampu memahami konsep OOP dalam PHP serta menerapkannya untuk membangun aplikasi web yang lebih modular, terstruktur, dan mudah dipelihara.
+Praktikum ini juga memberikan pemahaman bahwa setiap halaman yang dilindungi harus melakukan pemeriksaan autentikasi di sisi server. Menyembunyikan menu navigasi saja tidak cukup untuk mencegah pengguna mengakses halaman yang tidak memiliki izin.
+
+Dengan menyelesaikan praktikum ini, mahasiswa dapat memahami penerapan autentikasi, manajemen sesi, dan otorisasi menggunakan PHP OOP serta mengintegrasikannya dengan database dan sistem routing modular. Hasil pengembangan tersebut menjadikan aplikasi lebih terstruktur dan memiliki pengaturan akses pengguna yang lebih baik.
 
 ---
 
-**AKHIR LAPORAN PRAKTIKUM 10 – PHP OOP DAN FRAMEWORK MODULAR**
-
+**AKHIR LAPORAN PRAKTIKUM 11 – AUTENTIKASI DAN MANAJEMEN SESI PHP**

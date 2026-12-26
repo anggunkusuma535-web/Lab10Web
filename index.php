@@ -40,6 +40,9 @@ $routes = [
     // Routing Dashboard
     'dashboard/index' => __DIR__ . '/module/dashboard/index.php',
 
+    // Routing Artikel API
+'artikel/api-demo' => __DIR__ . '/module/artikel/api-demo.php',
+
     // Routing Admin
     'admin/kelola' => __DIR__ . '/module/admin/kelola.php'
 ];
