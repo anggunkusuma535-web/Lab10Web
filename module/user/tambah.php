@@ -9,26 +9,32 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $nama = trim($_POST["nama"] ?? "");
     $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
 
-    if ($nama === "" ||
-        !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (
+        $nama === "" ||
+        !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+        strlen($password) < 8
+    ) {
 
-        $pesan = "Nama wajib diisi dan email harus valid.";
+        $pesan = "Nama wajib diisi, email harus valid, dan password minimal 8 karakter.";
 
     } else {
 
         try {
 
-            if ($db->insertUser($nama, $email)) {
-                $pesan = "Data berhasil disimpan.";
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
+            if ($db->registerUser($nama, $email, $passwordHash)) {
+                $pesan = "Akun berhasil dibuat.";
             } else {
-                $pesan = "Data gagal disimpan.";
+                $pesan = "Akun gagal dibuat.";
             }
 
         } catch (Throwable $e) {
 
             error_log($e->getMessage());
-            $pesan = "Terjadi kesalahan saat menyimpan data.";
+            $pesan = "Terjadi kesalahan. Pastikan email belum digunakan.";
 
         }
     }
@@ -37,8 +43,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $form = new Form("", "Simpan User");
 
 $form->addField("nama", "Nama Lengkap", "text", [], true);
-
-$form->addField("email", "Email", "text", [], true);
+$form->addField("email", "Email", "email", [], true);
+$form->addField("password", "Password", "password", [], true);
 
 ?>
 
@@ -48,4 +54,4 @@ $form->addField("email", "Email", "text", [], true);
 
 <?php $form->displayForm(); ?>
 
-<a href="/lab10_php_oop/user/index">Kembali</a>
+<a href="/Lab10Web/user/index">Kembali</a>

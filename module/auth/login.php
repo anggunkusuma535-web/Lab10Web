@@ -32,7 +32,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ];
 
             // Mengarahkan pengguna ke dashboard
-            header("Location: /Lab11Web/index.php/dashboard/index");
+            header("Location: /Lab10Web/index.php/dashboard/index");
         } else {
 
             $pesan = "Email atau password tidak sesuai.";
@@ -69,7 +69,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </form>
 
 <p>
-    <<a href="/Lab11Web/index.php/auth/register">
+    <<a href="/Lab10Web/index.php/auth/register">
         Belum punya akun? Registrasi
     </a>
 </p>

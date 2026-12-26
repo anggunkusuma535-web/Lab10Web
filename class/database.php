@@ -236,6 +236,106 @@ public function registerUser($nama, $email, $passwordHash)
 
     return $stmt->execute();
 }
+
+public function searchUsers($keyword, $page = 1, $perPage = 10, $sort = 'asc')
+{
+    if (!in_array($perPage, [5, 10, 20], true)) $perPage = 10;
+    $order = $sort === 'desc' ? 'DESC' : 'ASC';
+    $like = '%' . $keyword . '%';
+
+    $stmt = $this->conn->prepare(
+        "SELECT COUNT(*) AS total FROM users WHERE nama LIKE ? OR email LIKE ?"
+    );
+    $stmt->bind_param("ss", $like, $like);
+    $stmt->execute();
+    $total = (int) $stmt->get_result()->fetch_assoc()['total'];
+
+    $totalPages = (int) ceil($total / $perPage);
+    $page = max(1, min($page, max(1, $totalPages)));
+    $offset = ($page - 1) * $perPage;
+
+    $stmt = $this->conn->prepare(
+        "SELECT id, nama, email FROM users
+         WHERE nama LIKE ? OR email LIKE ?
+         ORDER BY id $order LIMIT ? OFFSET ?"
+    );
+    $stmt->bind_param("ssii", $like, $like, $perPage, $offset);
+    $stmt->execute();
+
+    return [
+        'data' => $stmt->get_result()->fetch_all(MYSQLI_ASSOC),
+        'pagination' => [
+            'current_page' => $page,
+            'per_page' => $perPage,
+            'total' => $total,
+            'total_pages' => $totalPages
+        ]
+    ];
+}
+// Pagination dan pencarian artikel
+public function searchArtikel($keyword, $page = 1, $perPage = 10)
+{
+    // Batasi jumlah data per halaman
+    if (!in_array($perPage, [5, 10, 20], true)) {
+        $perPage = 10;
+    }
+
+    $keyword = trim($keyword);
+    $like = '%' . $keyword . '%';
+
+    // Menghitung jumlah artikel yang cocok
+    $countStmt = $this->conn->prepare(
+        "SELECT COUNT(*) AS total
+         FROM artikel
+         WHERE judul LIKE ?"
+    );
+
+    $countStmt->bind_param("s", $like);
+    $countStmt->execute();
+
+    $total = (int) $countStmt->get_result()->fetch_assoc()['total'];
+    $countStmt->close();
+
+    // Menghitung jumlah halaman
+    $totalPages = (int) ceil($total / $perPage);
+
+    // Memastikan nomor halaman valid
+    $totalPagesForPage = max(1, $totalPages);
+    $page = max(1, min((int) $page, $totalPagesForPage));
+
+    $offset = ($page - 1) * $perPage;
+
+    // Mengambil artikel sesuai halaman
+    $dataStmt = $this->conn->prepare(
+        "SELECT id, judul, isi
+         FROM artikel
+         WHERE judul LIKE ?
+         ORDER BY id DESC
+         LIMIT ? OFFSET ?"
+    );
+
+    $dataStmt->bind_param(
+        "sii",
+        $like,
+        $perPage,
+        $offset
+    );
+
+    $dataStmt->execute();
+
+    $data = $dataStmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $dataStmt->close();
+
+    return [
+        'data' => $data,
+        'pagination' => [
+            'current_page' => $page,
+            'per_page' => $perPage,
+            'total' => $total,
+            'total_pages' => $totalPages
+        ]
+    ];
+}
 }
 
 ?>

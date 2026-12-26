@@ -85,7 +85,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 </form>
 
 <p>
-    <a href="/lab10_php_oop/auth/login">
+    <a href="/Lab10Web/auth/login">
         Sudah punya akun? Login
     </a>
 </p>

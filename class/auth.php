@@ -19,7 +19,7 @@ class Auth
     public static function requireLogin()
     {
         if (!self::check()) {
-            header("Location: /lab10_php_oop/auth/login");
+            header("Location: /Lab10Web/auth/login");
             exit;
         }
     }

@@ -21,6 +21,6 @@ if ($id > 0) {
 
 <br>
 
-<a href="/lab10_php_oop/user/index">
+<a href="/Lab10Web/user/index">
     Kembali ke Data User
 </a>

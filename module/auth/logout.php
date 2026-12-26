@@ -23,7 +23,7 @@ if (ini_get("session.use_cookies")) {
 session_destroy();
 
 // Mengarahkan pengguna ke halaman login
-header("Location: /lab10_php_oop/auth/login");
+header("Location: /lab10Web/auth/login");
 exit;
 
 ?>

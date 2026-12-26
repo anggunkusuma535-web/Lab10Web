@@ -3,6 +3,10 @@
 
 // Memulai session
 ob_start();
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+ini_set('error_log', 'C:/xampp/tmp/p13.log');
+error_reporting(E_ALL);
 session_start();
 
 // Memanggil file konfigurasi dan class
@@ -40,7 +44,8 @@ $routes = [
     // Routing Dashboard
     'dashboard/index' => __DIR__ . '/module/dashboard/index.php',
 
-    // Routing Artikel API
+    // Routing Artikel
+'artikel/index' => __DIR__ . '/module/artikel/index.php',
 'artikel/api-demo' => __DIR__ . '/module/artikel/api-demo.php',
 
     // Routing Admin

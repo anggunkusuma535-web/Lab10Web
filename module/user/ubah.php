@@ -64,4 +64,4 @@ $form->addField(
 
 <?php $form->displayForm(); ?>
 
-<a href="/lab10_php_oop/user/index">Kembali</a>
+<a href="/Lab10Web/user/index">Kembali</a>
