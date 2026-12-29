@@ -1,8 +1,10 @@
-
 const keywordInput = document.getElementById('keyword');
 const listContainer = document.getElementById('article-list');
 const paginationContainer = document.getElementById('pagination');
 const statusElement = document.getElementById('status');
+
+const perPageInput = document.getElementById('per-page');
+const sortInput = document.getElementById('sort');
 
 let currentPage = 1;
 let debounceTimer = null;
@@ -10,14 +12,14 @@ let debounceTimer = null;
 async function loadArticles(page = 1) {
     currentPage = page;
 
-    const keyword = keywordInput.value.trim();
-
-    statusElement.textContent = 'Memuat data...';
-
     const params = new URLSearchParams({
-        q: keyword,
-        page: String(currentPage)
+        q: keywordInput.value.trim(),
+        page: String(currentPage),
+        per_page: perPageInput.value,
+        sort: sortInput.value
     });
+
+    statusElement.textContent = 'Memuat data artikel...';
 
     try {
         const response = await fetch(
@@ -31,7 +33,7 @@ async function loadArticles(page = 1) {
         const result = await response.json();
 
         if (!result.success) {
-            throw new Error(result.message || 'Gagal mengambil data');
+            throw new Error(result.message);
         }
 
         listContainer.replaceChildren();
@@ -42,6 +44,7 @@ async function loadArticles(page = 1) {
         } else {
             result.data.forEach((artikel) => {
                 const item = document.createElement('article');
+
                 const title = document.createElement('h3');
                 const content = document.createElement('p');
 
@@ -58,38 +61,25 @@ async function loadArticles(page = 1) {
         statusElement.textContent =
             `Menampilkan ${result.data.length} dari ${info.total} artikel`;
 
+        // Membuat tombol pagination bernomor
         if (info.total_pages > 0) {
-            const previous = document.createElement('button');
-            previous.textContent = 'Sebelumnya';
-            previous.disabled = info.current_page <= 1;
+            for (let i = 1; i <= info.total_pages; i++) {
+                const button = document.createElement('button');
 
-            previous.addEventListener('click', () => {
-                loadArticles(info.current_page - 1);
-            });
+                button.textContent = i;
+                button.disabled = i === info.current_page;
 
-            paginationContainer.append(previous);
+                button.addEventListener('click', () => {
+                    loadArticles(i);
+                });
 
-            const label = document.createElement('span');
-            label.textContent =
-                ` Halaman ${info.current_page} dari ${info.total_pages} `;
-
-            paginationContainer.append(label);
-
-            const next = document.createElement('button');
-            next.textContent = 'Berikutnya';
-            next.disabled =
-                info.current_page >= info.total_pages;
-
-            next.addEventListener('click', () => {
-                loadArticles(info.current_page + 1);
-            });
-
-            paginationContainer.append(next);
+                paginationContainer.appendChild(button);
+            }
         }
 
     } catch (error) {
         listContainer.textContent = 'Gagal memuat artikel.';
-        statusElement.textContent = error.message;
+        statusElement.textContent = 'Terjadi kesalahan saat mengambil data.';
         paginationContainer.replaceChildren();
 
         console.error(error);
@@ -103,6 +93,16 @@ keywordInput.addEventListener('input', () => {
     debounceTimer = setTimeout(() => {
         loadArticles(1);
     }, 350);
+});
+
+// Perubahan jumlah data
+perPageInput.addEventListener('change', () => {
+    loadArticles(1);
+});
+
+// Perubahan pengurutan
+sortInput.addEventListener('change', () => {
+    loadArticles(1);
 });
 
 // Memuat data pertama kali

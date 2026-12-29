@@ -10,7 +10,22 @@
         placeholder="Ketik judul artikel..."
         autocomplete="off"
     >
+<div>
+    <label for="per-page">Jumlah data:</label>
+    <select id="per-page">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+    </select>
+</div>
 
+<div>
+    <label for="sort">Urutkan:</label>
+    <select id="sort">
+        <option value="terbaru">Terbaru</option>
+        <option value="terlama">Terlama</option>
+    </select>
+</div>
     <p id="status" aria-live="polite"></p>
 
     <div id="article-list">

@@ -273,12 +273,28 @@ public function searchUsers($keyword, $page = 1, $perPage = 10, $sort = 'asc')
     ];
 }
 // Pagination dan pencarian artikel
-public function searchArtikel($keyword, $page = 1, $perPage = 10)
-{
-    // Batasi jumlah data per halaman
+public function searchArtikel(
+    $keyword,
+    $page = 1,
+    $perPage = 10,
+    $sort = 'terbaru'
+) {
+    // Validasi jumlah data
     if (!in_array($perPage, [5, 10, 20], true)) {
         $perPage = 10;
     }
+
+    // Validasi pengurutan
+    $order = [
+        'terbaru' => 'DESC',
+        'terlama' => 'ASC'
+    ];
+
+    if (!isset($order[$sort])) {
+        $sort = 'terbaru';
+    }
+
+    $direction = $order[$sort];
 
     $keyword = trim($keyword);
     $like = '%' . $keyword . '%';
@@ -287,35 +303,36 @@ public function searchArtikel($keyword, $page = 1, $perPage = 10)
     $countStmt = $this->conn->prepare(
         "SELECT COUNT(*) AS total
          FROM artikel
-         WHERE judul LIKE ?"
+         WHERE judul LIKE ? OR isi LIKE ?"
     );
 
-    $countStmt->bind_param("s", $like);
+    $countStmt->bind_param("ss", $like, $like);
     $countStmt->execute();
 
-    $total = (int) $countStmt->get_result()->fetch_assoc()['total'];
+    $total = (int) $countStmt
+        ->get_result()
+        ->fetch_assoc()['total'];
+
     $countStmt->close();
 
-    // Menghitung jumlah halaman
+    // Menghitung pagination
     $totalPages = (int) ceil($total / $perPage);
-
-    // Memastikan nomor halaman valid
-    $totalPagesForPage = max(1, $totalPages);
-    $page = max(1, min((int) $page, $totalPagesForPage));
+    $page = max(1, min((int) $page, max(1, $totalPages)));
 
     $offset = ($page - 1) * $perPage;
 
-    // Mengambil artikel sesuai halaman
-    $dataStmt = $this->conn->prepare(
-        "SELECT id, judul, isi
-         FROM artikel
-         WHERE judul LIKE ?
-         ORDER BY id DESC
-         LIMIT ? OFFSET ?"
-    );
+    // Mengambil data artikel
+    $sql = "SELECT id, judul, isi
+            FROM artikel
+            WHERE judul LIKE ? OR isi LIKE ?
+            ORDER BY id $direction
+            LIMIT ? OFFSET ?";
+
+    $dataStmt = $this->conn->prepare($sql);
 
     $dataStmt->bind_param(
-        "sii",
+        "ssii",
+        $like,
         $like,
         $perPage,
         $offset
@@ -323,7 +340,10 @@ public function searchArtikel($keyword, $page = 1, $perPage = 10)
 
     $dataStmt->execute();
 
-    $data = $dataStmt->get_result()->fetch_all(MYSQLI_ASSOC);
+    $data = $dataStmt
+        ->get_result()
+        ->fetch_all(MYSQLI_ASSOC);
+
     $dataStmt->close();
 
     return [

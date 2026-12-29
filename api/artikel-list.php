@@ -7,7 +7,6 @@ header('Content-Type: application/json; charset=utf-8');
 try {
     $db = new Database();
 
-    // Mengambil parameter pencarian dan halaman
     $keyword = trim($_GET['q'] ?? '');
 
     $page = filter_input(
@@ -18,14 +17,27 @@ try {
 
     $page = ($page && $page > 0) ? $page : 1;
 
-    // Jumlah artikel setiap halaman
-    $perPage = 10;
+    $perPage = filter_input(
+        INPUT_GET,
+        'per_page',
+        FILTER_VALIDATE_INT
+    );
 
-    // Memanggil fungsi pencarian artikel
+    $perPage = in_array($perPage, [5, 10, 20], true)
+        ? $perPage
+        : 10;
+
+    $sort = $_GET['sort'] ?? 'terbaru';
+
+    if (!in_array($sort, ['terbaru', 'terlama'], true)) {
+        $sort = 'terbaru';
+    }
+
     $result = $db->searchArtikel(
         $keyword,
         $page,
-        $perPage
+        $perPage,
+        $sort
     );
 
     echo json_encode([
@@ -35,7 +47,6 @@ try {
     ], JSON_UNESCAPED_UNICODE);
 
 } catch (Throwable $e) {
-
     error_log($e->getMessage());
 
     http_response_code(500);
